@@ -2,6 +2,28 @@
   const track = document.querySelector('.mb26 #shop-track');
   if (!track) return;
   const slides = track.children;
+  if (slides.length < 2) return;
+  track.tabIndex = 0;
+  track.setAttribute('role', 'group');
+  track.setAttribute('aria-label', 'Shop photos');
+  const row = track.parentElement;
+  if (!row.querySelector('button')) {
+    for (const previous of [true, false]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-controls', track.id);
+      button.setAttribute('aria-label', previous ? 'Previous shop photo' : 'Next shop photo');
+      if (previous) row.prepend(button);
+      else row.append(button);
+    }
+  }
+  function updateControls() {
+    row.querySelectorAll('button').forEach(button => {
+      button.hidden = track.scrollWidth <= track.clientWidth + 1;
+    });
+  }
+  updateControls();
+  window.addEventListener('resize', updateControls);
   function move(direction) {
     const step = slides[1].offsetLeft - slides[0].offsetLeft;
     const end = track.scrollWidth - track.clientWidth;
@@ -12,7 +34,7 @@
     });
   }
   track.parentElement.querySelectorAll('button').forEach((button, index) => {
-    button.hidden = false;
+
     button.addEventListener('click', () => move(index ? 1 : -1));
   });
   track.addEventListener('keydown', event => {
