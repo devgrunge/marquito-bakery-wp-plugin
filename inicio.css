@@ -4,7 +4,7 @@ body.mb26-home,body.mb26-home>main,body.mb26-home>main>.mb26{margin:0;padding:0;
 .mb26 :is(div,p,h1,h2,h3,details){margin:0;max-width:none}
 .mb26 :is(h1,h2,h3){color:inherit;text-transform:none;font:normal clamp(29px,2.2vw,38px)/1.18 Georgia,serif;letter-spacing:-.02em}
 .mb26 .bound{width:min(76%,1120px);margin:auto}
-.mb26 .mast{position:relative;display:grid;place-items:center;min-height:clamp(440px,46.6vw,820px);background:linear-gradient(#130a05a8,#25100952 50%,#27130b30),url(loaf.png) center/cover;color:#fffdf5}
+.mb26 .mast{position:relative;display:grid;place-items:center;min-height:clamp(440px,46.6vw,820px);background:linear-gradient(#130a05a8,#25100952 50%,#27130b30),url(loaf.jpg) center/cover;color:#fffdf5}
 .mb26 h1{font-size:clamp(38px,4.7vw,90px);text-shadow:0 3px 14px #201005a8;letter-spacing:0;padding:0 5%}
 .mb26 .topline{position:absolute;inset:0 0 auto;border-bottom:1px solid #fff4;padding:clamp(20px,2.2vw,40px) 0}
 .mb26 :is(.links,.row,.wp-block-buttons,.links p){display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -46,3 +46,25 @@ body.mb26-home,body.mb26-home>main,body.mb26-home>main>.mb26{margin:0;padding:0;
 .mb26 .bottom h2{font-size:23px}
 @media(max-width:1120px){.mb26 .links .wp-block-buttons{position:static}.mb26 .row{justify-content:center}.mb26 .bound{width:90%}.mb26 .origin{padding:0;gap:6%}}
 @media(max-width:720px){.mb26 .mast{min-height:490px;padding-top:68px}.mb26 .links,.mb26 .links p{gap:16px;font-size:15px}.mb26 .links{flex-direction:column}.mb26 .origin,.mb26 .grid{grid-template-columns:1fr;gap:28px}.mb26 .marco{width:min(80%,330px);margin:auto}.mb26 .questions{width:90%}.mb26 .list p{line-height:1.9}.mb26 .ribbon a{padding:10px}}
+
+.mb26 .shop-row{position:relative;margin:28px auto 0}
+.mb26 #shop-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.mb26 #shop-track::-webkit-scrollbar{display:none}
+.mb26 #shop-track span{
+  flex:0 0 calc((100% - 32px)/3);aspect-ratio:3/4;border-radius:7px;scroll-snap-align:start;
+  /* Window each product from the supplied 2868 x 1268 photo strip. */
+  background:url(shop.jpg) 20.89% 80.37% / 771% 255.65% no-repeat
+}
+.mb26 #shop-track span:nth-child(2){background-position-x:36.82%}
+.mb26 #shop-track span:nth-child(3){background-position-x:52.76%}
+.mb26 #shop-track span:nth-child(4){background-position-x:68.71%}
+.mb26 .shop-row button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:48px;padding:0;border:none;background:transparent;color:#174c38;cursor:pointer}
+.mb26 .shop-row button:first-child{right:100%}
+.mb26 .shop-row button:last-child{left:100%}
+.mb26 .shop-row button:before{content:"";display:inline-block;width:14px;height:14px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.mb26 .shop-row button:first-child:before{transform:rotate(225deg)}
+.mb26 .shop-row button:hover{color:#397649}
+.mb26 .shop-row :focus-visible{outline:2px solid #174c38;outline-offset:2px}
+@media(max-width:1120px){.mb26 .shop-row{width:calc(100% - 96px)}}
+@media(max-width:820px){.mb26 #shop-track span{flex-basis:calc(50% - 8px)}}
+@media(max-width:540px){.mb26 #shop-track span{flex-basis:100%}}

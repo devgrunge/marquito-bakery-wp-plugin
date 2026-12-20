@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Padaria do Marquito — Bakery
- * Version: 2.0.0
+ * Version: 2.1.0
  * Requires at least: 6.3
  */
 defined('ABSPATH') || exit;
@@ -13,7 +13,7 @@ add_action('init', static function () {
     ]);
 });
 add_action('enqueue_block_assets', static function () {
-    wp_enqueue_style('marquito-bakery-inicio', plugins_url('inicio.css', __FILE__), [], '2.0');
+    wp_enqueue_style('marquito-bakery-inicio', plugins_url('inicio.css', __FILE__), [], '2.1.0');
 });
 
 add_action('admin_menu', static function () {
@@ -79,4 +79,16 @@ add_action('wp_footer', static function () {
     });
     </script>
     <?php
+});
+
+// Insert at render time so upgrading never replaces saved Gutenberg edits.
+add_filter('the_content', static function ($html) {
+    $state = get_option('mb26_front_state');
+    if (!$state || !is_front_page() || (int)get_the_ID() !== (int)$state['id']
+        || strpos($html, 'id="little-shop"') !== false) return $html;
+    if (!preg_match('/<div\b[^>]*\sid="faq"[^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) return $html;
+    return substr_replace($html, file_get_contents(__DIR__.'/shop.html'), $match[0][1], 0);
+}, 20);
+add_action('wp_enqueue_scripts', static function () {
+    if (is_front_page()) wp_enqueue_script('mb26-shop', plugins_url('shop.js', __FILE__), [], '2.1.0', true);
 });
